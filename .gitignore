@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+.idea/
+.kotlin/
+/app/release/
+*.apk
+*.aab
