@@ -60,4 +60,6 @@ dependencies {
     implementation(libs.koin.androidx.compose)
     //NAVIGATION
     implementation(libs.androidx.navigation.compose)
+    //SPLASH
+    implementation(libs.androidx.core.splashscreen)
 }

@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <style name="Theme.Turismolgsm" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.TurismoLGSM.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#0F766E</item>
+        <item name="postSplashScreenTheme">@style/Theme.Turismolgsm</item>
+    </style>
 </resources>
