@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import com.turismolgsm.app.core.ui.components.MySplashScreen
+import com.turismolgsm.app.core.ui.screen.MainScreen
 import com.turismolgsm.app.core.ui.theme.TurismolgsmTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -34,7 +35,7 @@ class MainActivity : ComponentActivity() {
                 if (showComposeSplash) {
                     MySplashScreen()
                 } else {
-
+                    MainScreen()
                 }
             }
         }

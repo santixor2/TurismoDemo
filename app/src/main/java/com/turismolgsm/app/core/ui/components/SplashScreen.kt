@@ -31,7 +31,7 @@ fun MySplashScreen() {
         Image(
             painter = painterResource(R.drawable.ic_app),
             contentDescription = "",
-            modifier = Modifier.size(180.dp)
+            modifier = Modifier.size(200.dp)
         )
         Spacer(modifier = Modifier.height(20.dp))
         Text(

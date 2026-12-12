@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    kotlin("plugin.serialization") version "2.0.0"
 }
 
 android {
@@ -62,4 +63,6 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     //SPLASH
     implementation(libs.androidx.core.splashscreen)
+    // MAPLIBRE COMPOSE
+    implementation(libs.maplibre.compose)
 }
