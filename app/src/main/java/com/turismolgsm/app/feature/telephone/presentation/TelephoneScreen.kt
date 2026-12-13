@@ -6,7 +6,7 @@ import com.turismolgsm.app.feature.telephone.presentation.content.TelephoneConte
 
 @Composable
 fun TelephoneScreen(
-    @Suppress("UNUSED_PARAMETER") navController: NavHostController,
+    navController: NavHostController,
 ) {
     TelephoneContent()
 }
