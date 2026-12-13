@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -20,8 +21,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -100,12 +106,7 @@ fun PlaceDetailHeader(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = "${String.format(Locale.US, "%.1f", rating)} / 5",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A),
-                )
+                RatingStarsRow(rating = rating)
                 Text(
                     text = schedule,
                     fontSize = 13.sp,
@@ -138,6 +139,48 @@ fun PlaceDetailHeader(
 }
 
 @Composable
+private fun RatingStarsRow(
+    rating: Float,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            for (index in 1..5) {
+                val fillFraction = (rating - (index - 1)).coerceIn(0f, 1f)
+                Box(modifier = Modifier.size(16.dp)) {
+                    Icon(
+                        imageVector = StarFilledIcon,
+                        contentDescription = null,
+                        tint = Color(0xFFE2E8F0),
+                        modifier = Modifier.matchParentSize(),
+                    )
+                    if (fillFraction > 0f) {
+                        Icon(
+                            imageVector = StarFilledIcon,
+                            contentDescription = null,
+                            tint = Color(0xFFFBBF24),
+                            modifier = Modifier
+                                .matchParentSize()
+                                .drawWithContent {
+                                    clipRect(right = size.width * fillFraction) {
+                                        this@drawWithContent.drawContent()
+                                    }
+                                },
+                        )
+                    }
+                }
+            }
+        }
+        Spacer(modifier = Modifier.width(6.dp))
+        Text(
+            text = String.format(Locale.US, "%.1f", rating),
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFF0F172A),
+        )
+    }
+}
+
+@Composable
 fun PlaceCategoryBadge(
     text: String,
     modifier: Modifier = Modifier,
@@ -155,4 +198,28 @@ fun PlaceCategoryBadge(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
         )
     }
+}
+
+private val StarFilledIcon: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "StarFilled",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f,
+    ).apply {
+        path(fill = SolidColor(Color.Black)) {
+            moveTo(12f, 2f)
+            lineTo(14.81f, 8.63f)
+            lineTo(22f, 9.24f)
+            lineTo(16.54f, 13.97f)
+            lineTo(18.18f, 21f)
+            lineTo(12f, 17.27f)
+            lineTo(5.82f, 21f)
+            lineTo(7.46f, 13.97f)
+            lineTo(2f, 9.24f)
+            lineTo(9.19f, 8.63f)
+            close()
+        }
+    }.build()
 }

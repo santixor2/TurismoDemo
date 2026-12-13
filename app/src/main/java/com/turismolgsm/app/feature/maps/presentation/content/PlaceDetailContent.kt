@@ -25,6 +25,7 @@ import com.turismolgsm.app.feature.maps.presentation.components.PlaceDetailTopBa
 @Composable
 fun PlaceDetailContent(
     modifier: Modifier = Modifier,
+    onBackClick: () -> Unit = {},
     onHowToGetThereClick: () -> Unit = {},
 ) {
     Column(
@@ -34,6 +35,7 @@ fun PlaceDetailContent(
     ) {
         PlaceDetailTopBar(
             title = "Detalle del Lugar",
+            onBackClick = onBackClick,
         )
 
         Column(
@@ -45,7 +47,7 @@ fun PlaceDetailContent(
             PlaceDetailHeader(
                 categoryLabel = "Restaurante",
                 name = "La Casona Regional",
-                rating = 4.8f,
+                rating = 2.5f,
                 schedule = "Mar a Dom · 12:00 - 15:30 y 20:00 - 00:00",
                 address = "Av. San Martín 420",
             )
