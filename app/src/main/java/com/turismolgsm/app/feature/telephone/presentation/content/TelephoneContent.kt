@@ -56,7 +56,7 @@ fun TelephoneContent(
 
             item {
                 TelephoneItem(
-                    iconRes = R.drawable.ic_phone,
+                    iconRes = R.drawable.ic_hospital,
                     title = "Hospital",
                     onCallClick = { onCallClick("Hospital") },
                 )
@@ -64,7 +64,7 @@ fun TelephoneContent(
 
             item {
                 TelephoneItem(
-                    iconRes = R.drawable.ic_phone,
+                    iconRes = R.drawable.ic_police,
                     title = "Policía",
                     onCallClick = { onCallClick("Policía") },
                 )
@@ -72,7 +72,7 @@ fun TelephoneContent(
 
             item {
                 TelephoneItem(
-                    iconRes = R.drawable.ic_phone,
+                    iconRes = R.drawable.ic_civil_defense,
                     title = "Defensa Civil",
                     onCallClick = { onCallClick("Defensa Civil") },
                 )
@@ -80,7 +80,7 @@ fun TelephoneContent(
 
             item {
                 TelephoneItem(
-                    iconRes = R.drawable.ic_phone,
+                    iconRes = R.drawable.ic_firefighter,
                     title = "Bomberos",
                     onCallClick = { onCallClick("Bomberos") },
                 )
@@ -88,7 +88,7 @@ fun TelephoneContent(
 
             item {
                 TelephoneItem(
-                    iconRes = R.drawable.ic_phone,
+                    iconRes = R.drawable.ic_auto_repair,
                     title = "Auxilios Mecánicos",
                     onCallClick = { onCallClick("Auxilios Mecánicos") },
                 )
