@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,7 +30,6 @@ import androidx.compose.ui.unit.sp
 import com.turismolgsm.app.R
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PlaceDetailHeader(
     categoryLabel: String,
@@ -40,7 +38,7 @@ fun PlaceDetailHeader(
     schedule: String,
     address: String,
     modifier: Modifier = Modifier,
-    @DrawableRes imageRes: Int? = null
+    @DrawableRes imageRes: Int? = null,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         if (imageRes != null) {
@@ -50,7 +48,7 @@ fun PlaceDetailHeader(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(220.dp)
+                    .height(220.dp),
             )
         } else {
             Box(
@@ -61,17 +59,17 @@ fun PlaceDetailHeader(
                         Brush.verticalGradient(
                             colors = listOf(
                                 Color(0xFFE6F4F1),
-                                Color(0xFFF1F5F9)
-                            )
-                        )
+                                Color(0xFFF1F5F9),
+                            ),
+                        ),
                     ),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.ic_app),
                     contentDescription = name,
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.size(110.dp)
+                    modifier = Modifier.size(110.dp),
                 )
             }
         }
@@ -80,7 +78,7 @@ fun PlaceDetailHeader(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(Color.White)
-                .padding(horizontal = 20.dp, vertical = 18.dp)
+                .padding(horizontal = 20.dp, vertical = 18.dp),
         ) {
             PlaceCategoryBadge(text = categoryLabel)
 
@@ -91,7 +89,7 @@ fun PlaceDetailHeader(
                 fontSize = 24.sp,
                 lineHeight = 30.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0F172A)
+                color = Color(0xFF0F172A),
             )
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -100,19 +98,19 @@ fun PlaceDetailHeader(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
-                itemVerticalAlignment = Alignment.CenterVertically
+                itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = "${String.format(Locale.US, "%.1f", rating)} / 5",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A)
+                    color = Color(0xFF0F172A),
                 )
                 Text(
                     text = schedule,
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
-                    color = Color(0xFF475569)
+                    color = Color(0xFF475569),
                 )
             }
 
@@ -120,19 +118,19 @@ fun PlaceDetailHeader(
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_map_test),
                     contentDescription = null,
                     tint = Color(0xFF0D9488),
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(16.dp),
                 )
                 Text(
                     text = address,
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
-                    color = Color(0xFF475569)
+                    color = Color(0xFF475569),
                 )
             }
         }
@@ -142,19 +140,19 @@ fun PlaceDetailHeader(
 @Composable
 fun PlaceCategoryBadge(
     text: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(50),
-        color = Color(0xFFD5F5EE)
+        color = Color(0xFFD5F5EE),
     ) {
         Text(
             text = text,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             color = Color(0xFF0F766E),
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
         )
     }
 }

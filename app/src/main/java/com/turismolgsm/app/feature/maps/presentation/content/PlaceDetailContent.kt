@@ -1,6 +1,5 @@
 package com.turismolgsm.app.feature.maps.presentation.content
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -22,141 +21,75 @@ import com.turismolgsm.app.feature.maps.presentation.components.PlaceDetailBotto
 import com.turismolgsm.app.feature.maps.presentation.components.PlaceDetailHeader
 import com.turismolgsm.app.feature.maps.presentation.components.PlaceDetailInfoCard
 import com.turismolgsm.app.feature.maps.presentation.components.PlaceDetailTopBar
-import com.turismolgsm.app.feature.maps.presentation.viewmodel.FoodPlace
-import com.turismolgsm.app.feature.maps.presentation.viewmodel.HotelPlace
-
-private data class PlaceDetailUiData(
-    val name: String,
-    val categoryLabel: String,
-    val fullDescription: String,
-    val latitude: Double,
-    val longitude: Double,
-    val address: String,
-    val schedule: String,
-    val rating: Float,
-    val highlightLabel: String,
-    val highlightBadge: String,
-    val secondaryLabel: String,
-    val secondaryValue: String,
-    val listTitle: String,
-    val listItems: List<String>
-)
-
-private fun FoodPlace.toDetailUiData(): PlaceDetailUiData = PlaceDetailUiData(
-    name = name,
-    categoryLabel = categoryLabel,
-    fullDescription = fullDescription,
-    latitude = latitude,
-    longitude = longitude,
-    address = address,
-    schedule = schedule,
-    rating = rating,
-    highlightLabel = "Rango de precios:",
-    highlightBadge = priceRange,
-    secondaryLabel = "Reserva:",
-    secondaryValue = if (requiresReservation) "Requiere reserva" else "Sin reserva",
-    listTitle = "Especialidades:",
-    listItems = specialtyDishes
-)
-
-private fun HotelPlace.toDetailUiData(): PlaceDetailUiData = PlaceDetailUiData(
-    name = name,
-    categoryLabel = categoryLabel,
-    fullDescription = fullDescription,
-    latitude = latitude,
-    longitude = longitude,
-    address = address,
-    schedule = schedule,
-    rating = rating,
-    highlightLabel = "Precio por noche:",
-    highlightBadge = pricePerNight,
-    secondaryLabel = "Horarios:",
-    secondaryValue = checkInOut,
-    listTitle = "Servicios:",
-    listItems = amenities
-)
 
 @Composable
 fun PlaceDetailContent(
     modifier: Modifier = Modifier,
-    foodPlace: FoodPlace? = FoodPlace.all.first(),
-    hotelPlace: HotelPlace? = null,
-    @DrawableRes imageRes: Int? = null,
-    onHowToGetThereClick: (latitude: Double, longitude: Double) -> Unit = { _, _ -> }
+    onHowToGetThereClick: () -> Unit = {},
 ) {
-    val detailData = when {
-        hotelPlace != null -> hotelPlace.toDetailUiData()
-        foodPlace != null -> foodPlace.toDetailUiData()
-        else -> return
-    }
-
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFF8FAFC))
+            .background(Color(0xFFF8FAFC)),
     ) {
-        PlaceDetailTopBar()
+        PlaceDetailTopBar(
+            title = "Detalle del Lugar",
+        )
 
         Column(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState()),
         ) {
             PlaceDetailHeader(
-                categoryLabel = detailData.categoryLabel,
-                name = detailData.name,
-                rating = detailData.rating,
-                schedule = detailData.schedule,
-                address = detailData.address,
-                imageRes = imageRes
+                categoryLabel = "Restaurante",
+                name = "La Casona Regional",
+                rating = 4.8f,
+                schedule = "Mar a Dom · 12:00 - 15:30 y 20:00 - 00:00",
+                address = "Av. San Martín 420",
             )
 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 20.dp)
+                    .padding(horizontal = 20.dp, vertical = 20.dp),
             ) {
                 Text(
-                    text = detailData.fullDescription,
+                    text = "Restaurante tradicional con patio arbolado especializado en recetas regionales elaboradas con ingredientes locales.",
                     fontSize = 15.sp,
                     lineHeight = 23.sp,
-                    color = Color(0xFF475569)
+                    color = Color(0xFF475569),
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
 
                 PlaceDetailInfoCard(
-                    highlightLabel = detailData.highlightLabel,
-                    highlightBadge = detailData.highlightBadge,
-                    secondaryLabel = detailData.secondaryLabel,
-                    secondaryValue = detailData.secondaryValue,
-                    listTitle = detailData.listTitle,
-                    listItems = detailData.listItems
+                    highlightLabel = "Rango de precios:",
+                    highlightBadge = "$$",
+                    secondaryLabel = "Reserva:",
+                    secondaryValue = "Sin reserva",
+                    listTitle = "Especialidades:",
+                    listItems = listOf(
+                        "Empanadas cortadas a cuchillo",
+                        "Humita en chala",
+                        "Locro tradicional",
+                    ),
                 )
             }
         }
 
         PlaceDetailBottomBar(
-            onHowToGetThereClick = {
-                onHowToGetThereClick(detailData.latitude, detailData.longitude)
-            }
+            buttonText = "Cómo llegar",
+            onHowToGetThereClick = onHowToGetThereClick,
         )
     }
 }
 
-@Preview(showBackground = true, name = "Food Place Detail")
+@Preview(showBackground = true, name = "Place Detail")
 @Composable
-private fun PlaceDetailFoodPreview() {
+private fun PlaceDetailPreview() {
     TurismolgsmTheme(darkTheme = false) {
-        PlaceDetailContent(foodPlace = FoodPlace.all.first())
-    }
-}
-
-@Preview(showBackground = true, name = "Hotel Place Detail")
-@Composable
-private fun PlaceDetailHotelPreview() {
-    TurismolgsmTheme(darkTheme = false) {
-        PlaceDetailContent(hotelPlace = HotelPlace.all.first())
+        PlaceDetailContent()
     }
 }

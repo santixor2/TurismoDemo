@@ -20,32 +20,32 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun PlaceDetailTopBar(
     modifier: Modifier = Modifier,
-    title: String = "Detalle del Lugar"
+    title: String = "Detalle del Lugar",
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color.White)
+            .background(Color.White),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
                 .padding(horizontal = 16.dp),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = title,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF0F172A),
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
 
         HorizontalDivider(
             thickness = 1.dp,
-            color = Color(0xFFE5E7EB)
+            color = Color(0xFFE5E7EB),
         )
     }
 }
